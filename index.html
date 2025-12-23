@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Ultra Connect v2.0</title>
+    <!-- Google Fonts & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #00ff88;
+            --primary-dark: #00bd65;
+            --accent: #60efff;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-white: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, .btn-text {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 136, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(96, 239, 255, 0.05) 0%, transparent 20%);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .ultra-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            animation: cardEntrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .header-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-hex {
+            width: 100px;
+            height: 100px;
+            background: var(--bg-dark);
+            margin: 0 auto;
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .online-ring {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            animation: ripple 2s infinite;
+        }
+
+        .main-content {
+            padding: 40px 30px;
+        }
+
+        .greeting-text {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .greeting-text h2 {
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        .greeting-text p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Form Controls */
+        .input-box {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-box label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            margin-left: 5px;
+        }
+
+        .field-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .field-container i {
+            position: absolute;
+            left: 15px;
+            color: var(--primary);
+            opacity: 0.7;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 15px 15px 15px 45px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        textarea {
+            padding-left: 15px;
+            min-height: 120px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(15, 23, 42, 0.9);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+
+        /* Ultimate Button */
+        .btn-ultimate {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #000;
+            border: none;
+            width: 100%;
+            padding: 20px;
+            border-radius: 18px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-ultimate:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 255, 136, 0.3);
+            filter: brightness(1.1);
+        }
+
+        /* UI Enhancements */
+        .admin-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .admin-option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .admin-option.active {
+            border-color: var(--primary);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .admin-option i { margin-bottom: 5px; display: block; }
+        .admin-option span { font-size: 0.8rem; font-weight: 600; }
+
+        /* Animations */
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .footer-tag {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<canvas class="particles" id="canvas"></canvas>
+
+<div class="wrapper">
+    <div class="ultra-card">
+        <div class="header-gradient">
+            <div class="online-ring"></div>
+            <div class="profile-hex">
+                <i data-lucide="shield-check" color="#00ff88" size="40"></i>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="greeting-text">
+                <h2 id="dynamic-greeting">Selamat Datang</h2>
+                <p>Enkripsi End-to-End v2.0 Aktif</p>
+            </div>
+
+            <!-- Admin Selector -->
+            <label style="font-size: 0.75rem; color: var(--primary); font-weight: 700; margin-bottom: 8px; display: block; letter-spacing: 1px;">PILIH JALUR KOMUNIKASI</label>
+            <div class="admin-selector">
+                <div class="admin-option active" onclick="selectAdmin(this, '6285974126258')">
+                    <i data-lucide="user-check"></i>
+                    <span>Admin Utama</span>
+                </div>
+                <div class="admin-option" onclick="selectAdmin(this, '6285974126258')">
+                    <i data-lucide="zap"></i>
+                    <span>Fast Response</span>
+                </div>
+            </div>
+
+            <form id="ultraForm">
+                <div class="input-box">
+                    <label>Identitas Pengirim</label>
+                    <div class="field-container">
+                        <i data-lucide="fingerprint"></i>
+                        <input type="text" id="name" placeholder="Nama Lengkap / Instansi" required>
+                    </div>
+                </div>
+
+                <div class="input-box">
+                    <label>Prioritas Pesan</label>
+                    <div class="field-container">
+                        <i data-lucide="layers"></i>
+                        <select id="priority">
+                            <option value="Normal">⚡ Normal</option>
+                            <option value="Penting">🔥 Penting / Urgent</option>
+                            <option value="Konsultasi">💎 Konsultasi Eksklusif</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-box">
+                    <label>Data Pesan</label>
+                    <textarea id="message" placeholder="Tuliskan detail kebutuhan Anda secara rinci..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-ultimate">
+                    <span class="btn-text">Inisialisasi WhatsApp</span>
+                    <i data-lucide="external-link"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="footer-tag">
+        Terminal v2.0 Ultimate • Secure Connection
+    </div>
+</div>
+
+<script>
+    lucide.createIcons();
+
+    let selectedPhone = "6285974126258"; // Default
+
+    // 1. Dynamic Greeting berdasarkan waktu
+    function setGreeting() {
+        const hour = new Date().getHours();
+        const greetingElement = document.getElementById('dynamic-greeting');
+        if (hour < 11) greetingElement.innerText = "Selamat Pagi ✨";
+        else if (hour < 15) greetingElement.innerText = "Selamat Siang ☀️";
+        else if (hour < 19) greetingElement.innerText = "Selamat Sore 🌅";
+        else greetingElement.innerText = "Selamat Malam 🌙";
+    }
+    setGreeting();
+
+    // 2. Admin Selector Logic
+    function selectAdmin(element, phone) {
+        document.querySelectorAll('.admin-option').forEach(opt => opt.classList.remove('active'));
+        element.classList.add('active');
+        selectedPhone = phone;
+    }
+
+    // 3. Form Logic
+    document.getElementById('ultraForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const priority = document.getElementById('priority').value;
+        const msg = document.getElementById('message').value;
+
+        const btn = document.querySelector('.btn-ultimate');
+        btn.innerHTML = 'MENGIRIM SINYAL...';
+        btn.style.pointerEvents = 'none';
+
+        const fullMsg = 
+            `*───〔 ULTRA v2.0 PROTOCOL 〕───*\n\n` +
+            `👤 *SENDER:* ${name.toUpperCase()}\n` +
+            `🚨 *PRIORITY:* ${priority}\n` +
+            `📅 *TIMESTAMP:* ${new Date().toLocaleString()}\n\n` +
+            `💬 *MESSAGE:* \n_"${msg}"_\n\n` +
+            `*────────────────────────*`;
+
+        const waLink = `https://api.whatsapp.com/send?phone=${selectedPhone}&text=${encodeURIComponent(fullMsg)}`;
+
+        setTimeout(() => {
+            window.open(waLink, '_blank');
+            btn.innerHTML = '<span class="btn-text">Inisialisasi WhatsApp</span> <i data-lucide="external-link"></i>';
+            btn.style.pointerEvents = 'all';
+            lucide.createIcons();
+        }, 1000);
+    });
+
+    // 4. Background Particle Effect (Simple)
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function initParticles() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 2,
+                speedX: (Math.random() - 0.5) * 0.5,
+                speedY: (Math.random() - 0.5) * 0.5
+            });
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(0, 255, 136, 0.2)';
+        particles.forEach(p => {
+            p.x += p.speedX;
+            p.y += p.speedY;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.y > canvas.height) p.y = 0;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+        });
+        requestAnimationFrame(animate);
+    }
+
+    initParticles();
+    animate();
+    window.addEventListener('resize', initParticles);
+</script>
+
+</body>
+</html>
